@@ -63,6 +63,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:cl
 #push.gold{background:linear-gradient(#ffe08a,#e0a21c);box-shadow:0 0 22px rgba(255,194,61,.5)}
 #stop{min-height:76px;border-radius:12px;border:1.5px solid rgba(63,240,255,.5);font:700 20px var(--font);letter-spacing:.05em}
 #stop:disabled{opacity:.35}
+#stop small{display:block;font:600 13px var(--font);letter-spacing:.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+.potX{font-size:11px;color:var(--mute);margin-top:2px}
 .hist{display:flex;gap:6px;flex-wrap:wrap;min-height:26px}
 .hist span{font:600 12px var(--font);font-variant-numeric:tabular-nums;padding:5px 7px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
 .hist .w{color:var(--gold);border-color:rgba(255,194,61,.4)}
@@ -107,8 +109,8 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   <section class="panel" aria-label="Controls">
     <div class="box figs">
       <div><div class="lab">Balance</div><div class="big" id="balance">£0.00</div></div>
-      <div><div class="lab">Round won</div><div class="big glow-g" id="won">£0.00</div></div>
-      <div><div class="lab">Pushes paid</div><div class="mid" id="paid">£0.00</div></div>
+      <div><div class="lab">Pot</div><div class="big glow-g" id="won">—</div><div class="potX" id="potX"></div></div>
+      <div><div class="lab">Stake paid</div><div class="mid" id="paid">£0.00</div></div>
       <div><div class="lab">Next push</div><div class="mid glow-c" id="next">Ring 1 · 8 tiles</div></div>
     </div>
     <div class="box">
@@ -116,34 +118,34 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
       <div class="slots" id="slots" aria-live="polite"></div>
     </div>
     <div class="box betrow">
-      <span class="lab">Stake per push</span>
+      <span class="lab">Stake per round</span>
       <button class="step" id="betDown" aria-label="Lower stake">−</button>
       <span class="mid" id="bet">£1.00</span>
       <button class="step" id="betUp" aria-label="Raise stake">+</button>
     </div>
     <div class="actions">
       <button id="push">PUSH<small id="pushInfo">£1.00 · opens 8 tiles</small></button>
-      <button id="stop">STOP</button>
+      <button id="stop">COLLECT<small id="stopInfo"></small></button>
     </div>
     <div class="box"><div class="lab">Last rounds (net)</div><div class="hist" id="hist"></div></div>
-    <p class="note">Every push returns 97% on average. Top win ×10,000 the stake. Prototype placeholder art.</p>
+    <p class="note">One stake per round. 97% return whenever you collect. Top win ×10,000 the stake. Prototype placeholder art.</p>
   </section>
 </main>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 <dialog id="rules" aria-labelledby="rulesTitle">
   <h2 id="rulesTitle">How Sonar works</h2>
   <ul>
-    <li>Each <b>push</b> costs one stake and sends a pulse that opens the next ring of tiles: 8, then 16, 24, 32 and on.</li>
-    <li>Tiles hold a small prize, nothing, a <b>defuser</b> or <b>mines</b>. Prizes are paid as soon as the ring opens.</li>
-    <li>Rings 1 and 2 are clear 9 times in 10; from ring 3 each ring is riskier. A ring holds at most 4 mines. More mines than defusers you hold ends the round; you lose that push's stake only, and prizes already paid stay yours.</li>
-    <li>A defuser cancels one mine. You can hold 3; with all 3 held, each extra defuser pays 0.50 × stake.</li>
-    <li><b>Chain:</b> from the 4th prize in a row (clockwise), each prize adds 0.10 × stake. <b>Golden wave:</b> 1 push in 10 pays double, announced when you push.</li>
-    <li><b>Jackpot tiles:</b> big pearl ×50, golden idol ×500, treasure chest ×5,000. A round pays at most ×10,000 the stake.</li>
-    <li>Press <b>Stop</b> to end the round at any time. The stake is fixed for the whole round.</li>
-    <li>Return to player: 97% on every push, whatever you hold and however far you go. Results come from the game's random number generator; nothing you see in the animation changes them.</li>
+    <li>You pay one <b>stake</b> per round, with the first push. Every later push is free.</li>
+    <li>Each <b>push</b> sends a pulse that opens the next ring of tiles: 8, then 16, 24, 32 and on. Tiles hold a prize, nothing, a <b>defuser</b> or <b>mines</b>.</li>
+    <li>Surviving ring 1 puts your stake in the <b>pot</b>; every prize you find adds to it. Press <b>Collect</b> at any time after ring 1 to be paid the pot.</li>
+    <li>Rings 1 and 2 are clear 9 times in 10; from ring 3 each ring is riskier (the Push button shows the chance). A ring holds at most 4 mines. More mines than defusers you hold is a <b>bust</b>: the round ends and the pot is lost.</li>
+    <li>A defuser cancels one mine. You can hold 3; with all 3 held, each extra defuser adds a prize to the pot.</li>
+    <li>Prizes grow with the pot and with the ring's risk. <b>Chain:</b> from the 4th prize in a row (clockwise), each adds a bonus. <b>Golden wave:</b> 1 push in 10 adds double, announced when you push.</li>
+    <li><b>Jackpot tiles:</b> big pearl ×50, golden idol ×500, treasure chest ×5,000 the stake, added to the pot. The pot pays at most ×10,000 the stake. When the pot is so large that the next ring could pass that, it is collected for you.</li>
+    <li>Return to player: 97%, however far you go and whenever you collect: every push is priced fairly against its risk. Pot amounts below a penny are kept exactly; the payout is rounded to the nearest penny. Results come from the game's random number generator; nothing you see in the animation changes them.</li>
   </ul>
   <button class="close" id="rulesClose">CLOSE</button>
 </dialog>
-<script type="module" src="main.js?v=20261212003020"></script>
+<script type="module" src="main.js?v=20261212011452"></script>
 </body>
 </html>
