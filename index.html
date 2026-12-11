@@ -135,7 +135,7 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   <ul>
     <li>Each <b>push</b> costs one stake and sends a pulse that opens the next ring of tiles: 8, then 16, 24, 32 and on.</li>
     <li>Tiles hold a small prize, nothing, a <b>defuser</b> or <b>mines</b>. Prizes are paid as soon as the ring opens.</li>
-    <li>Ring 1 is clear 7 times in 10, and each ring after is riskier. A ring with more mines than defusers you hold ends the round; you lose that push's stake only. Mines often come in clusters.</li>
+    <li>Rings 1 and 2 are clear 9 times in 10; from ring 3 each ring is riskier. A ring holds at most 4 mines. More mines than defusers you hold ends the round; you lose that push's stake only, and prizes already paid stay yours.</li>
     <li>A defuser cancels one mine. You can hold 3; with all 3 held, each extra defuser pays 0.50 × stake.</li>
     <li><b>Chain:</b> from the 4th prize in a row (clockwise), each prize adds 0.10 × stake. <b>Golden wave:</b> 1 push in 10 pays double, announced when you push.</li>
     <li><b>Jackpot tiles:</b> big pearl ×50, golden idol ×500, treasure chest ×5,000. A round pays at most ×10,000 the stake.</li>
@@ -144,6 +144,6 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   </ul>
   <button class="close" id="rulesClose">CLOSE</button>
 </dialog>
-<script type="module" src="main.js?v=20261211205057"></script>
+<script type="module" src="main.js?v=20261211210358"></script>
 </body>
 </html>
