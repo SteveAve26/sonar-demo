@@ -54,7 +54,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:cl
 .betrow .lab{margin-right:auto}
 .step{width:44px;height:44px;border-radius:9px;border:1.5px solid rgba(63,240,255,.45);color:var(--cyan);font-size:22px;line-height:1}
 .step:disabled{opacity:.35}
-#bet{min-width:84px;text-align:center}
+#bet{min-width:104px;text-align:center}
+.stakebox{display:grid;gap:10px}
+.amt{height:44px;padding:0 10px;border-radius:9px;border:1.5px solid rgba(255,194,61,.5);background:rgba(255,194,61,.07);color:var(--gold);white-space:nowrap}
+.amt:disabled{opacity:.5}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{height:36px;border-radius:999px;border:1px solid rgba(63,240,255,.35);background:rgba(63,240,255,.06);color:var(--cyan);font:700 13px var(--font);letter-spacing:.06em}
+.quick button:disabled{opacity:.35}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.chips button{height:46px;border-radius:10px;border:1.5px solid rgba(63,240,255,.4);background:rgba(10,34,56,.6);font:700 16px var(--font);font-variant-numeric:tabular-nums}
+.chips button[aria-checked=true]{background:linear-gradient(#5ff5ff,#1eaac8);color:#022029;border-color:#5ff5ff;box-shadow:0 0 14px rgba(63,240,255,.45)}
+.chips button.over{opacity:.4}
 .actions{display:grid;grid-template-columns:1.8fr 1fr;gap:10px}
 #push{min-height:76px;border-radius:12px;background:linear-gradient(#5ff5ff,#1eaac8);color:#022029;box-shadow:0 0 22px rgba(63,240,255,.45),inset 0 1px 0 rgba(255,255,255,.6);
   font:700 clamp(19px,2vw,24px)/1.1 var(--font);letter-spacing:.03em;transition:filter .15s,opacity .15s}
@@ -117,11 +127,19 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
       <div class="lab">Defuser charge</div>
       <div class="slots" id="slots" aria-live="polite"></div>
     </div>
-    <div class="box betrow">
-      <span class="lab">Stake per round</span>
-      <button class="step" id="betDown" aria-label="Lower stake">−</button>
-      <span class="mid" id="bet">£1.00</span>
-      <button class="step" id="betUp" aria-label="Raise stake">+</button>
+    <div class="box stakebox">
+      <div class="betrow">
+        <span class="lab">Stake per round</span>
+        <button class="step" id="betDown" aria-label="Lower stake">−</button>
+        <button class="mid amt" id="bet" aria-haspopup="dialog" aria-label="Choose the stake" title="Tap to choose any stake">£1.00</button>
+        <button class="step" id="betUp" aria-label="Raise stake">+</button>
+      </div>
+      <div class="quick" id="quick">
+        <button data-q="min" aria-label="Lowest stake">MIN</button>
+        <button data-q="half" aria-label="Halve the stake">½</button>
+        <button data-q="double" aria-label="Double the stake">2×</button>
+        <button data-q="max" aria-label="Highest stake">MAX</button>
+      </div>
     </div>
     <div class="actions">
       <button id="push">PUSH<small id="pushInfo">£1.00 · opens 8 tiles</small></button>
@@ -135,7 +153,7 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
 <dialog id="rules" aria-labelledby="rulesTitle">
   <h2 id="rulesTitle">How Sonar works</h2>
   <ul>
-    <li>You pay one <b>stake</b> per round, with the first push. Every later push is free.</li>
+    <li>You pay one <b>stake</b> per round, with the first push. Every later push is free. Stakes run from 20p to £500 in this demo: use − and +, MIN, ½, 2× and MAX, or tap the amount to pick from the list. The stake can be changed only between rounds.</li>
     <li>Each <b>push</b> sends a pulse that opens the next ring of tiles: 8, then 16, 24, 32 and on. Tiles hold a prize, nothing, a <b>defuser</b> or <b>mines</b>.</li>
     <li>Surviving ring 1 puts your stake in the <b>pot</b>; every prize you find adds to it. Press <b>Collect</b> at any time after ring 1 to be paid the pot.</li>
     <li>Rings 1 and 2 are clear 8 times in 10; from ring 3 each ring is riskier (the Push button shows the chance). A ring holds at most 4 mines. More mines than defusers you hold is a <b>bust</b>: the round ends and the pot is lost.</li>
@@ -146,6 +164,12 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   </ul>
   <button class="close" id="rulesClose">CLOSE</button>
 </dialog>
-<script type="module" src="main.js?v=20261212015441"></script>
+<dialog id="picker" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Stake per round</h2>
+  <div class="chips" id="chips" role="radiogroup" aria-label="Stake"></div>
+  <p class="note" id="pickBal"></p>
+  <button class="close" id="pickClose">CLOSE</button>
+</dialog>
+<script type="module" src="main.js?v=20261212033523"></script>
 </body>
 </html>
