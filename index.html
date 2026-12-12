@@ -156,7 +156,7 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   <ul>
     <li>You pay one <b>stake</b> per round, with the first push. Every later push is free. Stakes run from 20p to £500 in this demo: use − and +, MIN, ½, 2× and MAX, or tap the amount to pick from the list. The stake can be changed only between rounds.</li>
     <li>Each <b>push</b> sends a pulse that opens the next ring of tiles: 8, then 16, 24, 32 and on. Tiles hold a prize, nothing, a <b>defuser</b> or <b>mines</b>.</li>
-    <li>Surviving ring 1 puts your stake in the <b>pot</b>; every prize you find adds to it. Press <b>Collect</b> at any time after ring 1 to be paid the pot.</li>
+    <li>The <b>pot</b> starts at £0: your stake is spent, and only the prizes you find fill the pot. Ring 1, if you survive it, always shows at least one prize. Press <b>Collect</b> at any time after ring 1 to be paid the pot. A pot under your stake pays less than you staked: the pot shows when it is under the stake.</li>
     <li>Rings 1 and 2 are clear 8 times in 10; from ring 3 each ring is riskier (the Push button shows the chance). A ring holds at most 4 mines. More mines than defusers you hold is a <b>bust</b>: the round ends and the pot is lost.</li>
     <li>A defuser cancels one mine. You can hold 3; with all 3 held, each extra defuser adds a prize to the pot.</li>
     <li>Prizes grow with the pot and with the ring's risk. <b>Chain:</b> from the 4th prize in a row (clockwise), each adds a bonus. <b>Golden wave:</b> 1 push in 10 adds double, announced when you push.</li>
@@ -171,6 +171,6 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   <p class="note" id="pickBal"></p>
   <button class="close" id="pickClose">CLOSE</button>
 </dialog>
-<script type="module" src="main.js?v=20261212055546"></script>
+<script type="module" src="main.js?v=20261212163104"></script>
 </body>
 </html>
