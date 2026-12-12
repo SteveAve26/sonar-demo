@@ -48,7 +48,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:cl
 .slots{display:flex;gap:10px;align-items:center;margin-top:8px}
 .slot{width:40px;height:32px;border-radius:7px;border:1.5px dashed rgba(63,240,255,.28);display:grid;place-items:center;transition:border-color .2s,box-shadow .2s}
 .slot.on{border:1.5px solid var(--green);box-shadow:0 0 10px rgba(124,255,154,.45),inset 0 0 8px rgba(124,255,154,.25)}
-.slot.on::after{content:"";width:60%;height:22%;border-radius:2px;background:var(--green);box-shadow:0 0 6px var(--green)}
+.slot svg{width:24px;height:24px;filter:drop-shadow(0 0 4px rgba(124,255,154,.8))}
 .slots small{color:var(--mute);font-size:12px;letter-spacing:.04em;margin-left:4px;line-height:1.25}
 .betrow{display:flex;align-items:center;gap:10px}
 .betrow .lab{margin-right:auto}
@@ -97,6 +97,7 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   .rulesBtn{margin-left:auto}
   .soundBtn{order:4;padding:4px 10px}
   .banner{max-width:94%;padding:4px 12px 5px}
+  .betrow{flex-wrap:wrap}.betrow .lab{flex:1 0 100%;margin:0 0 2px}.betrow .amt{flex:1}
   .banner span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media (prefers-reduced-motion:reduce){.banner{transition:none}}
@@ -170,6 +171,6 @@ dialog .close{margin-top:12px;border:1.5px solid rgba(63,240,255,.5);border-radi
   <p class="note" id="pickBal"></p>
   <button class="close" id="pickClose">CLOSE</button>
 </dialog>
-<script type="module" src="main.js?v=20261212035022"></script>
+<script type="module" src="main.js?v=20261212040941"></script>
 </body>
 </html>
